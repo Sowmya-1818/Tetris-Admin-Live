@@ -34,7 +34,7 @@ const RejectedWithdrawals = () => {
   const navigate = useNavigate();
   const [withdrawals, setWithdrawals] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [totalPages, setTotalPages] = useState();
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(false);
   const withdrawalsPerPage = 10;
@@ -117,7 +117,7 @@ const RejectedWithdrawals = () => {
     try {
       // Fetch all rejected withdrawals with a high limit
       const response = await getData(
-        `${GET_ALL_WITHDRAWALS}?status=REJECTED&page=1&limit=10000000000000000000000000000000000`
+        `${GET_ALL_WITHDRAWALS}?status=REJECTED&page=1&limit=1000000000000000000000000000000000000000000000`
       );
       const allRejected = response?.withdrawals || [];
 
@@ -590,9 +590,7 @@ const RejectedWithdrawals = () => {
                                       textAlign: "center",
                                     }}
                                   >
-                                    {new Date(
-                                      withdrawal.createdAt
-                                    ).toLocaleString() || "N/A"}
+                                    {withdrawal.createdAt || "N/A"}
                                   </td>
                                   <td
                                     style={{

@@ -118,7 +118,7 @@ const TransferWithdrawals = () => {
     try {
       // Fetch all transferred withdrawals with a high limit
       const response = await getData(
-        `${GET_ALL_WITHDRAWALS}?status=TRANSFERRED&page=1&limit=10000000000000000000000000000000000`
+        `${GET_ALL_WITHDRAWALS}?status=TRANSFERRED&page=1&limit=10000000000000000000000000000000000000000000`
       );
       const allTransferred = response?.withdrawals || [];
 
@@ -705,9 +705,7 @@ const TransferWithdrawals = () => {
                                     textAlign: "center",
                                   }}
                                 >
-                                  {new Date(
-                                    withdrawal.createdAt
-                                  ).toLocaleString() || "N/A"}
+                                  {withdrawal.createdAt || "N/A"}
                                 </td>
                                 <td
                                   style={{
@@ -717,9 +715,7 @@ const TransferWithdrawals = () => {
                                     textAlign: "center",
                                   }}
                                 >
-                                  {new Date(
-                                    withdrawal.updatedAt
-                                  ).toLocaleString() || "N/A"}
+                                  {withdrawal.updatedAt|| "N/A"}
                                 </td>
                                 <td
                                   style={{

@@ -137,7 +137,7 @@ const AllWithdrawals = () => {
   const downloadExcel = async () => {
     try {
       // Fetch all withdrawals with a high limit
-      const response = await getData(`${GET_ALL_WITHDRAWALS}?page=1&limit=10000000000000000000000000000000000000000000`)
+      const response = await getData(`${GET_ALL_WITHDRAWALS}?page=1&limit=100000000000000000000000000000000000000000000`)
       const allWithdrawals = response?.withdrawals || []
 
       if (!allWithdrawals.length) {
@@ -507,10 +507,10 @@ const AllWithdrawals = () => {
           {withdrawal.amount || 0}
         </td>
         <td style={{ padding: "20px", color: darkTheme.textPrimary, border: "none", textAlign: "center" }}>
-          {new Date(withdrawal.createdAt).toLocaleString() || "N/A"}
+          {withdrawal.createdAt|| "N/A"}
         </td>
         <td style={{ padding: "20px", color: darkTheme.textPrimary, border: "none", textAlign: "center" }}>
-          {new Date(withdrawal.updatedAt).toLocaleString() || "N/A"}
+          {withdrawal.updatedAt || "N/A"}
         </td>
         <td style={{ padding: "20px", border: "none", textAlign: "center" }}>
           <span

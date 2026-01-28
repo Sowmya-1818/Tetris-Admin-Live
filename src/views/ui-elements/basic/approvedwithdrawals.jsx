@@ -52,7 +52,7 @@ const ApprovedWithdrawals = () => {
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [totalPages, setTotalPages] = useState();
   const [totalCount, setTotalCount] = useState(0);
   const [loading, setLoading] = useState(false);
   const [selectedRows, setSelectedRows] = useState([]);
@@ -145,7 +145,7 @@ const ApprovedWithdrawals = () => {
     try {
       // Fetch all approved withdrawals with a high limit
       const response = await getData(
-        `${GET_ALL_WITHDRAWALS}?status=APPROVED&page=1&limit=10000000000000000000000000000000000`
+        `${GET_ALL_WITHDRAWALS}?status=APPROVED&page=1&limit=1000000000000000000000000000000000000000000000000`
       );
       const allApproved = response?.withdrawals || [];
 
@@ -984,9 +984,7 @@ const handleSubmit = async (event) => {
                                       textAlign: "center",
                                     }}
                                   >
-                                    {new Date(
-                                      withdrawal.createdAt
-                                    ).toLocaleString() || "N/A"}
+                                    {withdrawal.createdAt|| "N/A"}
                                   </td>
                                   <td
                                     style={{
@@ -996,9 +994,7 @@ const handleSubmit = async (event) => {
                                       textAlign: "center",
                                     }}
                                   >
-                                    {new Date(
-                                      withdrawal.updatedAt
-                                    ).toLocaleString() || "N/A"}
+                                    {withdrawal.updatedAt || "N/A"}
                                   </td>
                                   <td
                                     style={{
